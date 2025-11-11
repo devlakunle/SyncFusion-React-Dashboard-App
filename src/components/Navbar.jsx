@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { AiOutlineMenu } from "react-icons/ai";
 import { FiShoppingCart } from "react-icons/fi";
 import { BsChatLeft } from "react-icons/bs";
@@ -30,24 +30,28 @@ const Navbar = () => {
     activeMenu,
     setActiveMenu,
     isClicked,
-    setIsClicked,
     handleIsClicked,
     screenSize,
     setScreenSize,
   } = useStateContext();
 
   useEffect(() => {
-    const handleResize = () => setScreenSize(window.innerWidth);
+    let timeoutId;
+    const handleResize = () => {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => setScreenSize(window.innerWidth), 1000);
+    };
+
     window.addEventListener("resize", handleResize);
     handleResize();
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
   useEffect(() => {
-    if(screenSize <= 900) {
-      setActiveMenu(false)
-    }else {
-      setActiveMenu(true)
+    if (screenSize <= 900) {
+      setActiveMenu(false);
+    } else {
+      setActiveMenu(true);
     }
   }, [screenSize]);
 
@@ -62,7 +66,7 @@ const Navbar = () => {
         color="blue"
         icon={<AiOutlineMenu />}
       />
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center justify-between gap-1">
         <NavButton
           title="Cart"
           customFunc={() => {

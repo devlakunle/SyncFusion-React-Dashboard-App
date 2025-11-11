@@ -12,7 +12,7 @@ export default {
         14: "14px",
       },
       backgroundColor: {
-        "main-bg": "#FAFBFB",
+        "main-bg": "#e7f1f1",
         "main-dark-bg": "#20232A",
         "secondary-dark-bg": "#33373E",
         "light-gray": "#F7F7F7",
@@ -40,8 +40,7 @@ export default {
         590: "590px",
       },
       backgroundImage: {
-        "hero-pattern":
-          "url('https://demos.wrappixel.com/premium-admin-templates/react/flexy-react/main/static/media/welcome-bg-2x-svg.25338f53.svg')",
+        "hero-pattern": "url('/file.svg')",
       },
     },
   },
