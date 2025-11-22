@@ -2,14 +2,11 @@ import React from "react";
 import { BsCurrencyDollar } from "react-icons/bs";
 import { GoDotFill } from "react-icons/go";
 import { Stacked, Button, SparkLine } from "../components";
-import {
-  earningData,
-  SparklineAreaData,
-  ecomPieChartData,
-} from "../data/dummy";
+import { earningData, SparklineAreaData } from "../data/dummy";
 import { useStateContext } from "../contexts/ContextProvider";
 
 const Ecommerce = () => {
+  const { currentColor } = useStateContext();
   return (
     <div className="md:mt-12 mt-20">
       {/* Top Picture and Earnings */}
@@ -24,7 +21,7 @@ const Ecommerce = () => {
           <div className="mt-6">
             <Button
               color="white"
-              bgColor="blue"
+              bgColor={currentColor}
               text="Download"
               borderRadius="10px"
             />
@@ -99,8 +96,8 @@ const Ecommerce = () => {
               {/* Line Graph and Button */}
               <div className="mt-5">
                 <SparkLine
-                  currentColor="blue"
-                  color="blue"
+                  currentColor={currentColor}
+                  color={currentColor}
                   type="Line"
                   height="80px"
                   width="250px"
@@ -110,7 +107,7 @@ const Ecommerce = () => {
                 <div className="mt-10">
                   <Button
                     color="white"
-                    bgColor="blue"
+                    bgColor={currentColor}
                     text="Download Report"
                     borderRadius="10px"
                   />

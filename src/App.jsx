@@ -26,10 +26,15 @@ import {
 import { useStateContext } from "./contexts/ContextProvider";
 
 const App = () => {
-  // const activeMenu = true;
-  const { activeMenu } = useStateContext();
+  const {
+    activeMenu,
+    themeSettings,
+    setThemeSettings,
+    currentColor,
+    currentMode,
+  } = useStateContext();
   return (
-    <div>
+    <div className={currentMode === "Dark" ? "dark" : ""}>
       <BrowserRouter>
         <div className="flex relative dark:bg-main-dark-bg">
           <div className="fixed bottom-4 right-4" style={{ zIndex: 1000 }}>
@@ -37,7 +42,10 @@ const App = () => {
               <button
                 type="button"
                 className="text-3xl p-3 bg-transparent rounded-full hover:drop-shadow-2xl hover:bg-light-gray text-white"
-                style={{ background: "blue" }}
+                style={{ background: currentColor }}
+                onClick={() => {
+                  setThemeSettings(true);
+                }}
               >
                 <FiSettings />
               </button>
@@ -62,6 +70,7 @@ const App = () => {
             </div>
 
             <div>
+              {themeSettings && <ThemeSetting />}
               <Routes>
                 {/* DashBoard */}
                 <Route path="/" element={<Ecommerce />} />

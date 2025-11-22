@@ -27,12 +27,13 @@ const NavButton = ({ title, customFunc, icon, color, dotColor }) => (
 
 const Navbar = () => {
   const {
-    activeMenu,
+    // activeMenu,
     setActiveMenu,
     isClicked,
     handleIsClicked,
     screenSize,
     setScreenSize,
+    currentColor,
   } = useStateContext();
 
   useEffect(() => {
@@ -55,7 +56,6 @@ const Navbar = () => {
     }
   }, [screenSize]);
 
-  console.log(screenSize, activeMenu);
   return (
     <div className="flex justify-between p-2 md:ml-6 md:mr-6 relative">
       <NavButton
@@ -63,7 +63,7 @@ const Navbar = () => {
         customFunc={() => {
           setActiveMenu((prev) => !prev);
         }}
-        color="blue"
+        color={currentColor}
         icon={<AiOutlineMenu />}
       />
       <div className="flex items-center justify-between gap-1">
@@ -72,7 +72,7 @@ const Navbar = () => {
           customFunc={() => {
             handleIsClicked("cart");
           }}
-          color="blue"
+          color={currentColor}
           icon={<FiShoppingCart />}
         />
         <NavButton
@@ -80,7 +80,7 @@ const Navbar = () => {
           customFunc={() => {
             handleIsClicked("chat");
           }}
-          color="blue"
+          color={currentColor}
           dotColor="#03C907"
           icon={<BsChatLeft />}
         />
@@ -89,7 +89,7 @@ const Navbar = () => {
           customFunc={() => {
             handleIsClicked("notification");
           }}
-          color="blue"
+          color={currentColor}
           dotColor="#03C907"
           icon={<RiNotification3Line />}
         />
